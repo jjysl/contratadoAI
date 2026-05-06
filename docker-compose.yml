@@ -1,0 +1,23 @@
+services:
+  contratado-ai:
+    build: .
+    container_name: contratado_ai
+    ports:
+      - "5000:5000"
+    volumes:
+      - contratado_data:/app/instance
+    environment:
+      FLASK_ENV: development
+      SECRET_KEY: "troque-essa-chave-em-producao"
+      # 0 = vulnerável para demonstração; 1 = corrigido
+      SECURE_CHECKOUT: "0"
+      PREMIUM_PRICE_CENTS: "1990"
+      ANALYZER_PROVIDER: "${ANALYZER_PROVIDER:-auto}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      GEMINI_DEBUG: "${GEMINI_DEBUG:-0}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-gemma3:1b}"
+
+volumes:
+  contratado_data:

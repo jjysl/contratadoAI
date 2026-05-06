@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}contratado.ai · análise de currículo{% endblock %}
+{% block content %}
+<section class="hero container">
+  <div class="hero-copy">
+    <span class="eyebrow">SaaS de carreira com IA</span>
+    <h1>Descubra por que seu currículo ainda não te chama para entrevista.</h1>
+    <p>Use a análise rápida sem criar conta. Depois, salve seu histórico, compare versões e ative recursos premium quando quiser.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#avaliar">Avaliar agora</a>
+      <a class="btn ghost" href="{{ url_for('premium.plans') }}">Ver Premium</a>
+    </div>
+  </div>
+  <div class="score-card floating">
+    <div class="score-ring">87</div>
+    <h3>Nota estimada</h3>
+    <p>Clareza, impacto, palavras-chave e aderência à vaga em uma leitura simples.</p>
+    <div class="mini-grid">
+      <span>ATS</span><strong>Bom</strong>
+      <span>Impacto</span><strong>Alto</strong>
+      <span>Próximo passo</span><strong>Revisar métricas</strong>
+    </div>
+  </div>
+</section>
+
+<section class="container panel" id="avaliar">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="tab-analisar" type="button">Análise rápida</button>
+    <button class="tab" data-tab="tab-premium" type="button">Premium</button>
+    <button class="tab" data-tab="tab-conta" type="button">Conta</button>
+  </div>
+
+  <div class="tab-content active" id="tab-analisar">
+    <div class="split">
+      <form class="form-card" method="post" action="{{ url_for('main.analyze') }}" enctype="multipart/form-data">
+        <label for="resume_file">Enviar arquivo</label>
+        <input id="resume_file" type="file" name="resume_file" accept=".pdf,.docx,.txt">
+        <label for="resume_text">Ou cole seu currículo</label>
+        <textarea id="resume_text" name="resume_text" rows="13" placeholder="Cole aqui seu resumo, experiências, projetos, formação e habilidades..."></textarea>
+        <button class="btn primary full" type="submit">Gerar avaliação</button>
+      </form>
+      <div class="side-copy">
+        <h2>Sem cadastro no primeiro passo.</h2>
+        <p>A pessoa testa o produto em segundos. A conta aparece depois, quando faz sentido salvar relatórios e histórico.</p>
+        <div class="feature-list">
+          <div><strong>01</strong><span>Nota geral do currículo</span></div>
+          <div><strong>02</strong><span>Pontos fortes e fracos</span></div>
+          <div><strong>03</strong><span>Histórico após cadastro</span></div>
+        </div>
+        <p class="muted">{{ trial_count }} análise(s) rápida(s) neste navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-premium">
+    <div class="premium-strip">
+      <div>
+        <span class="eyebrow">contratado.ai Premium</span>
+        <h2>Análises ilimitadas e relatórios completos.</h2>
+        <p>Ideal para quem está ajustando várias versões do currículo para vagas diferentes.</p>
+      </div>
+      <a class="btn primary" href="{{ url_for('premium.plans') }}">Escolher plano</a>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-conta">
+    <div class="account-grid">
+      <a class="account-card" href="{{ url_for('auth.register') }}">
+        <h3>Criar conta</h3>
+        <p>Salve análises, histórico e dados do plano.</p>
+      </a>
+      <a class="account-card" href="{{ url_for('auth.login') }}">
+        <h3>Entrar</h3>
+        <p>Continue de onde parou e acesse seu painel.</p>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

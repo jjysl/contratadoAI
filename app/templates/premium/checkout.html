@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Checkout Premium · contratado.ai{% endblock %}
+{% block content %}
+<section class="checkout-shell container slim">
+  <div class="checkout-card">
+    <span class="eyebrow">Checkout</span>
+    <h1>Pro mensal</h1>
+    <div class="checkout-total">
+      <span>Total hoje</span>
+      <strong>{{ price_cents|brl }}</strong>
+    </div>
+
+    {% if secure_mode %}
+      <div class="flash success">Modo corrigido: preço validado no servidor.</div>
+    {% else %}
+      <div class="flash warning">Modo vulnerável didático: preço vindo do formulário.</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('premium.purchase') }}" class="stack-form payment-form">
+      <input type="hidden" name="plan" value="pro">
+      <!-- Campo propositalmente vulnerável no modo SECURE_CHECKOUT=0 -->
+      <input type="hidden" name="price_cents" value="{{ price_cents }}">
+
+      <label for="card_name">Nome impresso no cartão</label>
+      <input id="card_name" name="card_name" placeholder="{{ current_user.name }}" required>
+      <label for="card_number">Número do cartão</label>
+      <input id="card_number" name="card_number" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+      <div class="two-cols">
+        <div>
+          <label for="expires">Validade</label>
+          <input id="expires" name="expires" placeholder="12/30" required>
+        </div>
+        <div>
+          <label for="cvv">CVV</label>
+          <input id="cvv" name="cvv" placeholder="123" required>
+        </div>
+      </div>
+      <button class="btn primary full" type="submit">Ativar Premium</button>
+    </form>
+    <p class="muted">Para a demo, altere o hidden input <code>price_cents</code> para <code>1</code> no DevTools antes de confirmar.</p>
+  </div>
+</section>
+{% endblock %}

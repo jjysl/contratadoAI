@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ analysis.title }} · contratado.ai{% endblock %}
+{% block content %}
+<section class="container detail-head">
+  <div>
+    <span class="eyebrow">Análise salva</span>
+    <h1>{{ analysis.title }}</h1>
+    <p>{{ analysis.candidate_name }} · criada em {{ analysis.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+  </div>
+  <div class="detail-actions">
+    <a class="btn ghost" href="{{ url_for('dashboard.edit_analysis', analysis_id=analysis.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('dashboard.delete_analysis', analysis_id=analysis.id) }}" onsubmit="return confirm('Excluir esta análise?')">
+      <button class="btn danger" type="submit">Excluir</button>
+    </form>
+  </div>
+</section>
+
+<section class="container result-panel">
+  <div class="result-header">
+    <span class="eyebrow">Pontuação geral</span>
+    <div class="score-pill">{{ analysis.score }}/100</div>
+  </div>
+  <div class="result-grid">
+    <div class="result-block good">
+      <h3>Pontos fortes</h3>
+      <ul>{% for item in analysis.strengths.split('\n') %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="result-block warn">
+      <h3>Pontos de atenção</h3>
+      <ul>{% for item in analysis.weaknesses.split('\n') %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="result-block plan">
+      <h3>Próximo passo</h3>
+      <ul>
+        <li>Atualize o texto do currículo quando revisar as sugestões.</li>
+        <li>Compare a nova pontuação depois da edição.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

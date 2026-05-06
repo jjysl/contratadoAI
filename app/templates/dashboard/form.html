@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if analysis %}Editar{% else %}Nova{% endif %} análise · contratado.ai{% endblock %}
+{% block content %}
+<section class="auth-shell container slim">
+  <div class="auth-card wide">
+    <span class="eyebrow">{% if analysis %}Editar análise{% else %}Nova análise{% endif %}</span>
+    <h1>{{ analysis.title if analysis else 'Analisar currículo' }}</h1>
+    <form method="post" class="stack-form">
+      <label for="title">Título</label>
+      <input id="title" name="title" value="{{ analysis.title if analysis else '' }}" placeholder="Currículo para vaga Flask">
+      <label for="resume_text">Currículo</label>
+      <textarea id="resume_text" name="resume_text" rows="12" required>{{ analysis.resume_text if analysis else '' }}</textarea>
+      <button class="btn primary full" type="submit">Salvar análise</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

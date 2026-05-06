@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Painel · contratado.ai{% endblock %}
+{% block content %}
+<section class="container dashboard-head">
+  <div>
+    <span class="eyebrow">Painel do usuário</span>
+    <h1>Olá, {{ current_user.name.split()[0] }}.</h1>
+    <p>{{ 'Premium ativo' if current_user.is_premium else 'Plano gratuito' }} · {{ analyses|length }} análise(s) salva(s)</p>
+  </div>
+  <a class="btn ghost" href="{{ url_for('premium.plans') }}">Gerenciar Premium</a>
+</section>
+
+<section class="container dashboard-grid">
+  <div class="panel compact">
+    <h2>Nova análise</h2>
+    <form method="post" action="{{ url_for('dashboard.new_analysis') }}" class="stack-form">
+      <label for="title">Título</label>
+      <input id="title" name="title" placeholder="Currículo para vaga Flask">
+      <label for="resume_text">Currículo</label>
+      <textarea id="resume_text" name="resume_text" rows="11" required></textarea>
+      <button class="btn primary full" type="submit">Analisar e salvar</button>
+    </form>
+  </div>
+
+  <div class="panel compact">
+    <h2>Histórico</h2>
+    {% if analyses %}
+      <div class="review-list">
+        {% for analysis in analyses %}
+          <a class="review-item" href="{{ url_for('dashboard.view_analysis', analysis_id=analysis.id) }}">
+            <div>
+              <strong>{{ analysis.title }}</strong>
+              <span>{{ analysis.candidate_name }}</span>
+            </div>
+            <b>{{ analysis.score }}</b>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Nenhuma análise salva ainda.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

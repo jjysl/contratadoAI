@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Entrar · contratado.ai{% endblock %}
+{% block content %}
+<section class="auth-shell container slim">
+  <div class="auth-card">
+    <span class="eyebrow">Acessar painel</span>
+    <h1>Entre na sua conta</h1>
+    <form method="post" class="stack-form">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" name="email" required>
+      <label for="password">Senha</label>
+      <input id="password" type="password" name="password" required>
+      <button class="btn primary full" type="submit">Entrar</button>
+    </form>
+    <p class="muted center">Ainda não tem conta? <a href="{{ url_for('auth.register') }}">Criar agora</a></p>
+  </div>
+</section>
+{% endblock %}

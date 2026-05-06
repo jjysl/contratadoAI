@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Premium · contratado.ai{% endblock %}
+{% block content %}
+<section class="container pricing-head">
+  <span class="eyebrow">Premium</span>
+  <h1>Planos para melhorar seu currículo sem limite.</h1>
+  <p>Finalize o pagamento e libere os recursos avançados no painel.</p>
+</section>
+
+<section class="container pricing-grid">
+  <article class="price-card featured">
+    <div>
+      <span class="eyebrow">Mais escolhido</span>
+      <h2>Pro mensal</h2>
+      <div class="price">{{ price_cents|brl }}</div>
+      <ul>
+        <li>Histórico ilimitado</li>
+        <li>Análises avançadas</li>
+        <li>Comparativo de versões</li>
+        <li>Sugestões personalizadas</li>
+        <li>Suporte prioritário</li>
+      </ul>
+    </div>
+    {% if current_user.is_authenticated %}
+      <a class="btn primary full" href="{{ url_for('premium.checkout') }}">Assinar</a>
+    {% else %}
+      <a class="btn primary full" href="{{ url_for('auth.login', next=url_for('premium.checkout')) }}">Entrar para comprar</a>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

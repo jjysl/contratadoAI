@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Resultado da análise · contratado.ai{% endblock %}
+{% block content %}
+<section class="container result-panel" id="resultado">
+  <div class="result-header">
+    <div>
+      <span class="eyebrow">Resultado da análise</span>
+      <h1>{{ result.candidate_name }}</h1>
+      {% if result.provider_label %}
+        <p class="muted">Gerada por {{ result.provider_label }}.</p>
+      {% endif %}
+      {% if result.provider_error %}
+        <p class="muted"><code>{{ result.provider_error }}</code></p>
+      {% endif %}
+    </div>
+    <div class="score-pill">{{ result.score }}/100</div>
+  </div>
+  <div class="result-grid">
+    <div class="result-block good">
+      <h3>Pontos fortes</h3>
+      <ul>{% for item in result.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="result-block warn">
+      <h3>Pontos de atenção</h3>
+      <ul>{% for item in result.weaknesses %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="result-block plan">
+      <h3>Próximo passo</h3>
+      <ul>
+        <li>Revise os pontos de atenção antes de enviar o currículo.</li>
+        <li>Inclua palavras-chave da vaga e evidências de resultado.</li>
+        <li>Crie uma conta para guardar esta análise no histórico.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="result-cta">
+    {% if current_user.is_authenticated %}
+      <p>Esta análise já foi salva no seu histórico.</p>
+      <a class="btn primary" href="{{ url_for('dashboard.home') }}">Ver painel</a>
+    {% else %}
+      <p>Crie uma conta para guardar esta análise e comparar versões depois.</p>
+      <a class="btn primary" href="{{ url_for('auth.register') }}">Salvar meu histórico</a>
+      <a class="btn ghost" href="{{ url_for('main.index') }}#avaliar">Fazer outra análise</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
